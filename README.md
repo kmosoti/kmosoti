@@ -25,6 +25,4 @@ Most of the work starts with curiosity. Building it in public is also a way to b
 <!-- profile:begin:links -->
 - Website: [kennedy.mosoti.dev](https://kennedy.mosoti.dev)
 - Website source and build system: [ui-servo](https://github.com/kmosoti/ui-servo)
-- [Résumé](./assets/kennedy-mosoti-resume.pdf)
-- [Email](mailto:kennedy.rmosoti@gmail.com)
 <!-- profile:end:links -->

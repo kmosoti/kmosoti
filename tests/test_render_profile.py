@@ -43,17 +43,35 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.toml"
             path.write_text(
-                source.replace("schema_version = 2", "schema_version = 2\nextra = true")
+                source.replace("schema_version = 3", "schema_version = 3\nextra = true")
             )
             with self.assertRaisesRegex(ValueError, "unknown extra"):
                 renderer.load_profile(path)
 
-    def test_missing_resume_fails_loudly(self) -> None:
-        with (
-            tempfile.TemporaryDirectory() as directory,
-            self.assertRaisesRegex(ValueError, "resume_path"),
+    def test_removed_personal_link_fields_fail_loudly(self) -> None:
+        source = renderer.MANIFEST.read_text(encoding="utf-8")
+        for extra_line in (
+            'email_address = "person@example.com"',
+            'resume_path = "./assets/resume.pdf"',
         ):
-            renderer.load_profile(renderer.MANIFEST, Path(directory))
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "profile.toml"
+                path.write_text(f"{source}\n{extra_line}\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "unknown"):
+                    renderer.load_profile(path, Path(directory))
+
+    def test_committed_resume_assets_fail_loudly(self) -> None:
+        source = renderer.MANIFEST.read_text(encoding="utf-8")
+        for filename in ("sample.pdf", "sample.docx"):
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                manifest = root / "profile.toml"
+                manifest.write_text(source, encoding="utf-8")
+                assets_dir = root / "assets"
+                assets_dir.mkdir()
+                (assets_dir / filename).write_bytes(b"%PDF-1.4\n")
+                with self.assertRaisesRegex(ValueError, "resume documents"):
+                    renderer.load_profile(manifest, root)
 
 
 class RenderingTests(unittest.TestCase):
@@ -155,6 +173,20 @@ class ReadmeContractTests(unittest.TestCase):
             "project-field",
         ):
             self.assertNotIn(forbidden, lowered)
+
+    def test_no_personal_contact_or_resume_assets_exposed(self) -> None:
+        manifest_text = renderer.MANIFEST.read_text(encoding="utf-8")
+        email_pattern = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+        self.assertNotIn("mailto:", self.readme.lower())
+        self.assertIsNone(email_pattern.search(self.readme))
+        self.assertIsNone(email_pattern.search(manifest_text))
+        assets_dir = renderer.ROOT / "assets"
+        forbidden_assets = [
+            path
+            for path in assets_dir.rglob("*")
+            if path.is_file() and path.suffix.casefold() in {".pdf", ".docx"}
+        ]
+        self.assertEqual(forbidden_assets, [])
 
 
 if __name__ == "__main__":
