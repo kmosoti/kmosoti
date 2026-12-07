@@ -94,8 +94,8 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
         raw,
         {"schema_version", "identity", "projects", "links"},
     )
-    if raw["schema_version"] != 2:
-        raise ValueError("schema_version must be 2")
+    if raw["schema_version"] != 3:
+        raise ValueError("schema_version must be 3")
 
     identity = _string_table("identity", raw["identity"], {"name", "role", "thesis"})
     links = _string_table(
@@ -106,10 +106,6 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
             "website_url",
             "source_label",
             "source_url",
-            "resume_label",
-            "resume_path",
-            "email_label",
-            "email_address",
         },
     )
 
@@ -131,14 +127,26 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
 
     for key in ("website_url", "source_url"):
         _https_url(f"links.{key}", links[key])
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", links["email_address"]):
-        raise ValueError("links.email_address is invalid")
+    for key, value in links.items():
+        if "mailto:" in value.casefold() or re.search(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+", value
+        ):
+            raise ValueError(
+                f"links.{key} must not expose email addresses in the public profile"
+            )
 
-    resume = (root / links["resume_path"]).resolve()
-    if not resume.is_file() or root.resolve() not in resume.parents:
-        raise ValueError(
-            "links.resume_path must name a file inside the profile repository"
+    assets_dir = root / "assets"
+    if assets_dir.is_dir():
+        forbidden_assets = sorted(
+            str(candidate.relative_to(root))
+            for candidate in assets_dir.rglob("*")
+            if candidate.is_file() and candidate.suffix.casefold() in {".pdf", ".docx"}
         )
+        if forbidden_assets:
+            raise ValueError(
+                "public profile assets must not include resume documents: "
+                + ", ".join(forbidden_assets)
+            )
 
     return Profile(identity, tuple(projects), links)
 
@@ -223,8 +231,6 @@ def render_blocks(profile: Profile) -> dict[str, str]:
     link_rows = [
         f"- Website: [{_md(links['website_label'])}]({links['website_url']})",
         f"- Website source and build system: [{_md(links['source_label'])}]({links['source_url']})",
-        f"- [{_md(links['resume_label'])}]({links['resume_path']})",
-        f"- [{_md(links['email_label'])}](mailto:{links['email_address']})",
     ]
     return {
         "projects": "\n".join(project_rows),

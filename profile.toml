@@ -1,4 +1,4 @@
-schema_version = 2
+schema_version = 3
 
 [identity]
 name = "Kennedy Mosoti"
@@ -30,7 +30,3 @@ website_label = "kennedy.mosoti.dev"
 website_url = "https://kennedy.mosoti.dev"
 source_label = "ui-servo"
 source_url = "https://github.com/kmosoti/ui-servo"
-resume_label = "Résumé"
-resume_path = "./assets/kennedy-mosoti-resume.pdf"
-email_label = "Email"
-email_address = "kennedy.rmosoti@gmail.com"

@@ -28,7 +28,8 @@ Keep these sections in order:
 - Keep the rendered, human-readable README between 150 and 200 words.
 - Give each selected project a direct link and one sentence about what it does.
 - Keep paused work and private repositories off the project list.
-- Link to the website, `ui-servo`, the résumé, and email.
+- Link to the website and `ui-servo`.
+- Keep direct email addresses, phone numbers, and résumé files out of this public repository.
 - Keep work history, operational metrics, generic skill lists, provider criticism, and unverified impact claims out of the README.
 - Let each repository own its detailed and changing status.
 
