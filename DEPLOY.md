@@ -5,7 +5,7 @@ The public presence has three distinct parts.
 | Surface | Purpose | Authority |
 | --- | --- | --- |
 | `kmosoti/kmosoti` | GitHub profile README, manifest, renderer, and profile-owned assets | Authoritative for the GitHub profile |
-| `kmosoti/ui-servo` | Website source, build logic, direction contract, and quality gates | Authoritative for website implementation |
+| `kmosoti/kennedy-mosoti-dev` | Website source, build logic, design tokens, and deployment | Authoritative for website implementation |
 | `kennedy.mosoti.dev` | Published personal website | Authoritative public website |
 
 The old `kmosoti.github.io` deployment is not an authoritative source or portfolio. If retained, it should contain only a minimal redirect to `kennedy.mosoti.dev` so old links continue to resolve.
@@ -27,6 +27,4 @@ Publish all profile changes from this repository. Website deployment must not pu
 
 ## Website Publication
 
-All website design and implementation changes begin in `ui-servo`. Its export process produces the deployable site only after deterministic checks and visual review complete.
-
-Do not edit generated website output as a substitute for changing `ui-servo`.
+All website design and implementation changes begin in `kennedy-mosoti-dev`. The profile's colors and drawings follow that repository's `tokens.css` and `art.rs`. When those files change, update the palette and drawings in `tools/render_profile.py` to match.

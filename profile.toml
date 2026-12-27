@@ -1,32 +1,50 @@
-schema_version = 3
+schema_version = 4
 
 [identity]
 name = "Kennedy Mosoti"
-role = "Observability platform engineer"
-thesis = "Build the tools. Test the assumptions. Make the evidence visible."
+role = "Platform & Observability Systems Engineer"
+scene = "An astronaut tends a planet of smiling servers while a rubber duck floats past."
+
+[[buttons]]
+label = "Get in touch"
+url = "https://kennedy.mosoti.dev/#contact"
+style = "primary"
+
+[[buttons]]
+label = "Website"
+url = "https://kennedy.mosoti.dev"
+style = "quiet"
+
+[[buttons]]
+label = "LinkedIn"
+url = "https://www.linkedin.com/in/kennedymosoti"
+style = "quiet"
+
+[[buttons]]
+label = "MoiricDev"
+url = "https://github.com/MoiricDev"
+style = "quiet"
 
 [[projects]]
 name = "FabricO11y"
-url = "https://github.com/kmosoti/FabricO11y"
-summary = "Rust tooling for collecting and querying Linux host, agent, and OpenTelemetry data."
+url = "https://github.com/MoiricDev/FabricO11y"
+kind = "Server monitoring"
+language = "Rust"
+icon = "moons"
+summary = "Shows where CPU, memory, or disk pressure comes from on Linux hosts, next to telemetry from their jobs."
 
 [[projects]]
 name = "Nomos"
-url = "https://github.com/kmosoti/Nomos"
-summary = "A Rust Linux agent that reconciles host state with declared configuration and verifies the result."
-
-[[projects]]
-name = "Metron"
-url = "https://github.com/kmosoti/Metron"
-summary = "An experimental Rust runtime and harness for reproducible agent experiments and deterministic replay."
+url = "https://github.com/MoiricDev/Nomos"
+kind = "Server setup"
+language = "Rust"
+icon = "bands"
+summary = "Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix."
 
 [[projects]]
 name = "Splunk Dashboard Studio Python"
 url = "https://github.com/kmosoti/splunk-dashboard-studio-python"
-summary = "Python tooling to generate reproducible Splunk Dashboard Studio definitions and check compatibility."
-
-[links]
-website_label = "kennedy.mosoti.dev"
-website_url = "https://kennedy.mosoti.dev"
-source_label = "ui-servo"
-source_url = "https://github.com/kmosoti/ui-servo"
+kind = "Dashboards as code"
+language = "Python"
+icon = "bars"
+summary = "Builds Splunk Enterprise dashboards in Python and checks them before anyone relies on them."

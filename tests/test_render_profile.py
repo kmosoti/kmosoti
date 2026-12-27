@@ -32,8 +32,8 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.toml"
             path.write_text(source.replace(
-                "https://github.com/kmosoti/FabricO11y",
-                "http://github.com/kmosoti/FabricO11y",
+                "https://github.com/MoiricDev/FabricO11y",
+                "http://github.com/MoiricDev/FabricO11y",
             ))
             with self.assertRaisesRegex(ValueError, "absolute HTTPS URL"):
                 renderer.load_profile(path)
@@ -43,7 +43,7 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.toml"
             path.write_text(
-                source.replace("schema_version = 3", "schema_version = 3\nextra = true")
+                source.replace("schema_version = 4", "schema_version = 4\nextra = true")
             )
             with self.assertRaisesRegex(ValueError, "unknown extra"):
                 renderer.load_profile(path)
@@ -109,24 +109,27 @@ class RenderingTests(unittest.TestCase):
             renderer.apply_blocks(unknown, {"projects": "new"})
 
     def test_svg_assets_are_static_self_contained_and_accessible(self) -> None:
-        for svg in (
-            renderer.render_hero(self.profile),
-            renderer.render_hero_narrow(self.profile),
-        ):
-            renderer.validate_svg(svg)
-            root = ET.fromstring(svg)
-            self.assertIn("viewBox", root.attrib)
-            self.assertIsNotNone(root.find("{http://www.w3.org/2000/svg}title"))
-            self.assertIsNotNone(root.find("{http://www.w3.org/2000/svg}desc"))
-            lowered = svg.lower()
-            for forbidden in (
-                "<script",
-                "<animate",
-                "<image",
-                "javascript:",
-                "marker-end",
-            ):
-                self.assertNotIn(forbidden, lowered)
+        namespace = "{http://www.w3.org/2000/svg}"
+        for path, svg in renderer.render_assets(self.profile).items():
+            with self.subTest(asset=path.name):
+                renderer.validate_svg(svg)
+                root = ET.fromstring(svg)
+                self.assertIn("viewBox", root.attrib)
+                if root.attrib.get("aria-hidden") != "true":
+                    self.assertIsNotNone(root.find(f"{namespace}title"))
+                if path.name.startswith("profile-hero"):
+                    self.assertIsNotNone(root.find(f"{namespace}desc"))
+                self.assertNotIn("href", svg.lower())
+
+    def test_every_asset_has_a_dark_and_a_light_version(self) -> None:
+        names = {path.name for path in renderer.render_assets(self.profile)}
+        dark = {n.removesuffix("-dark.svg") for n in names if n.endswith("-dark.svg")}
+        light = {
+            n.removesuffix("-light.svg") for n in names if n.endswith("-light.svg")
+        }
+        self.assertEqual(dark, light)
+        self.assertEqual(len(names), len(dark) + len(light))
+
 
 class ReadmeContractTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -146,15 +149,21 @@ class ReadmeContractTests(unittest.TestCase):
 
     def test_selected_work_has_direct_project_links(self) -> None:
         headings = re.findall(r"^## (.+)$", self.readme, flags=re.MULTILINE)
-        self.assertEqual(headings, ["Selected work", "Links"])
+        self.assertEqual(headings, ["Things I build in my own time"])
         for repository in (
-            "FabricO11y",
-            "Nomos",
-            "Metron",
-            "splunk-dashboard-studio-python",
+            "MoiricDev/FabricO11y",
+            "MoiricDev/Nomos",
+            "kmosoti/splunk-dashboard-studio-python",
         ):
-            url = f"https://github.com/kmosoti/{repository}"
+            url = f"https://github.com/{repository}"
             self.assertEqual(self.readme.count(f"]({url})"), 1)
+
+    def test_moiricdev_organization_is_linked(self) -> None:
+        self.assertIn("](https://github.com/MoiricDev)", self.readme)
+
+    def test_every_referenced_asset_exists(self) -> None:
+        for name in re.findall(r"\./assets/([\w.-]+)", self.readme):
+            self.assertTrue((renderer.ASSETS / name).is_file(), name)
 
     def test_retired_profile_material_does_not_return(self) -> None:
         lowered = self.readme.lower()
@@ -170,6 +179,8 @@ class ReadmeContractTests(unittest.TestCase):
             "cognitive-miniworld",
             "gordian",
             "learning-os",
+            "metron",
+            "ui-servo",
             "project-field",
         ):
             self.assertNotIn(forbidden, lowered)

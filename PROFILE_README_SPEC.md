@@ -4,7 +4,7 @@ The profile README is a compact public workbench, not a résumé or project-stat
 
 ## Authority
 
-`profile.toml` owns identity text, selected project names, URLs, summaries, and links. The renderer owns the profile hero SVGs and the marked README regions. Prose outside the markers remains human-authored.
+`profile.toml` owns the name, title, buttons, and selected projects. The renderer owns the SVG assets and the marked README regions. Prose outside the markers remains human-authored.
 
 Run the renderer after changing the manifest:
 
@@ -16,29 +16,34 @@ Use `--check` in validation. It must never write files in that mode.
 
 ## Structure
 
-Keep these sections in order:
+Keep these parts in order:
 
-1. Name and generated console hero.
-2. Three short opening paragraphs covering the workbench, development ecosystem, curiosity, and principled engineering.
-3. A generated list of selected public projects.
-4. A generated links list.
+1. A generated hero with the name, the title, and the website's planet of servers.
+2. One short paragraph that matches the website's introduction.
+3. Generated buttons for contact, the website, LinkedIn, and the MoiricDev organization.
+4. A generated table of selected public projects, with a link to MoiricDev above it.
+5. A collapsed section, "The technical version," for tools and working habits.
+6. One closing line that links to the website and its source.
 
 ## Content Rules
 
 - Keep the rendered, human-readable README between 150 and 200 words.
+- Match the website's title and introduction. Change the website first, then this page.
 - Give each selected project a direct link and one sentence about what it does.
 - Keep paused work and private repositories off the project list.
-- Link to the website and `ui-servo`.
-- Keep direct email addresses, phone numbers, and résumé files out of this public repository.
-- Keep work history, operational metrics, generic skill lists, provider criticism, and unverified impact claims out of the README.
+- Keep direct email addresses, phone numbers, and résumé files out of this public repository. The contact button leads to the website.
+- Keep client names, operational metrics, certifications, provider criticism, and unverified impact claims out of the README.
+- Name a tool in the collapsed section when it sees regular use, and keep the list to one line for each row.
 - Let each repository own its detailed and changing status.
 
 ## Visual Rules
 
-- Use the ember-console palette recorded in the renderer.
-- Keep SVGs static and legible against both GitHub themes. Use the narrow hero asset below 600 pixels.
-- Include a title and description in each SVG variant and alternative text in the README.
+- Use the website's color tokens and line drawings, as recorded in the renderer.
+- Render each asset in a dark and a light version, and switch between them with a `picture` element.
+- Keep the hero legible at phone width. Set no text in it below 31 units on the 1000-unit canvas.
+- Include a title in each SVG that carries meaning, a description in the hero, and alternative text in the README.
 - Do not use scripts, animation elements, external resources, or embedded HTML in SVGs.
+- Do not load third-party badges or statistics.
 
 ## Checks
 
