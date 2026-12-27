@@ -67,6 +67,7 @@ MARKER = re.compile(
 
 # Surface marks for the small planet beside each project.
 ICONS = {
+    "marks": '<path d="M-9 -6h7M2 4h8"/>',
     "moons": '<circle cx="-5" cy="-4" r="3"/><circle cx="5" cy="5" r="4"/>',
     "bands": '<path d="M-14 -5h28M-15 3h30"/>',
 }

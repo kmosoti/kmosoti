@@ -145,7 +145,7 @@ class ReadmeContractTests(unittest.TestCase):
     def test_human_readable_word_count_is_compact(self) -> None:
         count = len(visible_words(self.readme))
         self.assertGreaterEqual(count, 150)
-        self.assertLessEqual(count, 200)
+        self.assertLessEqual(count, 225)
 
     def test_selected_work_has_direct_project_links(self) -> None:
         headings = re.findall(r"^## (.+)$", self.readme, flags=re.MULTILINE)
@@ -153,6 +153,7 @@ class ReadmeContractTests(unittest.TestCase):
         for repository in (
             "MoiricDev/FabricO11y",
             "MoiricDev/Nomos",
+            "MoiricDev/HexCore/tree/develop",
             "kmosoti/splunk-dashboard-studio-python",
         ):
             url = f"https://github.com/{repository}"

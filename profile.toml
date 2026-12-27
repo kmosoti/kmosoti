@@ -41,6 +41,14 @@ language = "Rust"
 icon = "bands"
 summary = "Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix."
 
+[[projects]]
+name = "HexCore"
+url = "https://github.com/MoiricDev/HexCore/tree/develop"
+kind = "AI coding assistants"
+language = "Rust"
+icon = "marks"
+summary = "Makes an AI assistant prove its fix works: a test has to fail before the change and pass after it."
+
 [[also]]
 name = "Splunk Dashboard Studio Python"
 url = "https://github.com/kmosoti/splunk-dashboard-studio-python"
