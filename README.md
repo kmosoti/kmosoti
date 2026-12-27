@@ -1,30 +1,45 @@
-# Kennedy Mosoti
+<!-- profile:begin:hero -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg"><img src="./assets/profile-hero-light.svg" alt="Kennedy Mosoti, Platform &amp; Observability Systems Engineer. An astronaut tends a planet of smiling servers while a rubber duck floats past." width="100%"></picture>
+<!-- profile:end:hero -->
 
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/profile-hero-narrow.svg">
-  <img src="./assets/profile-hero.svg" alt="Kennedy Mosoti, observability platform engineer. Build the tools. Test the assumptions. Make the evidence visible." width="100%">
-</picture>
+I'm a platform and observability engineer at NETbuilder in Plano, Texas. I build automation and monitoring software for large Linux environments: safe rollouts, log pipelines, and tracking down failures across systems.
 
-This profile is a public workbench for the tools and experiments I am building.
+<!-- profile:begin:buttons -->
+<p>
+<a href="https://kennedy.mosoti.dev/#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-get-in-touch-dark.svg"><img src="./assets/button-get-in-touch-light.svg" alt="Get in touch" height="40"></picture></a>
+<a href="https://kennedy.mosoti.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-website-dark.svg"><img src="./assets/button-website-light.svg" alt="Website" height="40"></picture></a>
+<a href="https://www.linkedin.com/in/kennedymosoti"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-linkedin-dark.svg"><img src="./assets/button-linkedin-light.svg" alt="LinkedIn" height="40"></picture></a>
+<a href="https://github.com/MoiricDev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-moiricdev-dark.svg"><img src="./assets/button-moiricdev-light.svg" alt="MoiricDev" height="40"></picture></a>
+</p>
+<!-- profile:end:buttons -->
 
-The goal is a development ecosystem for quickly experimenting with, testing, and deploying software projects. Some pieces may fit together. Others may stay separate.
+## What I build in my own time
 
-Most of the work starts with curiosity. Building it in public is also a way to become a more principled engineer: clearer boundaries, better tests, better evidence, and fewer hidden assumptions.
-
-## Selected work
+My Rust tools live in **[MoiricDev](https://github.com/MoiricDev)**, my GitHub organization for side projects. Try [a small demo of each](https://kennedy.mosoti.dev/moiric).
 
 <!-- profile:begin:projects -->
-- [FabricO11y](https://github.com/kmosoti/FabricO11y) — Rust tooling for collecting and querying Linux host, agent, and OpenTelemetry data.
-- [Nomos](https://github.com/kmosoti/Nomos) — A Rust Linux agent that reconciles host state with declared configuration and verifies the result.
-- [Metron](https://github.com/kmosoti/Metron) — An experimental Rust runtime and harness for reproducible agent experiments and deterministic replay.
-- [Splunk Dashboard Studio Python](https://github.com/kmosoti/splunk-dashboard-studio-python) — Python tooling to generate reproducible Splunk Dashboard Studio definitions and check compatibility.
+
+| Project | What it does |
+| :-- | :-- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-moons-dark.svg"><img src="./assets/planet-moons-light.svg" alt="" width="28" align="absmiddle"></picture> **[FabricO11y](https://github.com/MoiricDev/FabricO11y)**<br>Server monitoring, Rust | Shows where CPU, memory, or disk pressure comes from on Linux hosts, next to telemetry from their jobs. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-bands-dark.svg"><img src="./assets/planet-bands-light.svg" alt="" width="28" align="absmiddle"></picture> **[Nomos](https://github.com/MoiricDev/Nomos)**<br>Server setup, Rust | Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix. |
+
 <!-- profile:end:projects -->
 
-## Links
+<!-- profile:begin:also -->
+Also: [Splunk Dashboard Studio Python](https://github.com/kmosoti/splunk-dashboard-studio-python), a Python library that builds and checks Splunk Enterprise dashboards.
+<!-- profile:end:also -->
 
-<!-- profile:begin:links -->
-- Website: [kennedy.mosoti.dev](https://kennedy.mosoti.dev)
-- Website source and build system: [ui-servo](https://github.com/kmosoti/ui-servo)
-- [Résumé](./assets/kennedy-mosoti-resume.pdf)
-- [Email](mailto:kennedy.rmosoti@gmail.com)
-<!-- profile:end:links -->
+<details>
+<summary><b>The technical version</b></summary>
+<br>
+
+| Where | Tools |
+| :-- | :-- |
+| At work | Red Hat Linux, SaltStack, Splunk, Logstash, Kafka, Python, Bash |
+| In my own time | Rust, OpenTelemetry |
+| Rollouts | A small group, a health check, then the rest in waves |
+
+</details>
+
+<sub>The planet, gardener, and duck come from [my website](https://kennedy.mosoti.dev). Its [source](https://github.com/kmosoti/kennedy-mosoti-dev) is public.</sub>
