@@ -248,8 +248,9 @@ def _md(value: str) -> str:
 
 WIDTH, HEIGHT = 1000, 440
 
-# Slow, small movements. Each one starts and ends at the still drawing, so the
-# banner reads the same with motion off.
+# Slow, small movements. Each one starts and ends at the still drawing, and none
+# starts part-way through. An app that shows the first frame alone, or no motion
+# at all, shows the finished picture.
 MOTION = """
     .bob { animation: bob 7s ease-in-out infinite; }
     .drift { animation: drift 18s ease-in-out infinite; }
@@ -264,15 +265,15 @@ MOTION = """
     @keyframes twinkle { 50% { opacity: .25; } }
     @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
     @keyframes pour { 50% { transform: rotate(5deg); } }
-    @keyframes fall { 0% { transform: translateY(-5px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+    @keyframes fall { 50% { transform: translateY(8px); opacity: 0; } 51% { transform: translateY(-6px); opacity: 0; } }
     @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 70%, 90% { transform: translateY(-6px); } 80% { transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 """
 
 
 def _delay(seed: int, period: float) -> str:
-    """A fixed offset, so that things of one kind don't move in step."""
-    return f'style="animation-delay: -{seed * 7 % 10 * period / 10:g}s"'
+    """A fixed wait, so that things of one kind don't move in step."""
+    return f'style="animation-delay: {seed * 7 % 10 * period / 10:g}s"'
 
 EDGE, RISE = 424.0, 250.0
 
@@ -445,7 +446,7 @@ def _picture(stem: str, alt: str, size: str) -> str:
 def render_blocks(profile: Profile) -> dict[str, str]:
     identity = profile.identity
     hero = _picture(
-        "profile-hero",
+        "profile-banner",
         f"{identity['name']}, {identity['role']}. {identity['scene']}",
         'width="100%"',
     )
@@ -499,7 +500,7 @@ def apply_blocks(readme: str, blocks: dict[str, str]) -> tuple[str, set[str]]:
 def render_assets(profile: Profile) -> dict[Path, str]:
     assets: dict[Path, str] = {}
     for theme in THEMES:
-        assets[ASSETS / f"profile-hero-{theme}.svg"] = render_hero(profile, theme)
+        assets[ASSETS / f"profile-banner-{theme}.svg"] = render_hero(profile, theme)
         for button in profile.buttons:
             path = ASSETS / f"key-{button.slug}-{theme}.svg"
             assets[path] = render_button(button, theme)

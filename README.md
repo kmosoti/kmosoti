@@ -1,5 +1,5 @@
 <!-- profile:begin:hero -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg"><img src="./assets/profile-hero-light.svg" alt="Kennedy Mosoti, Platform &amp; Observability Systems Engineer. An astronaut tends a planet of smiling servers while a rubber duck floats past." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-banner-dark.svg"><img src="./assets/profile-banner-light.svg" alt="Kennedy Mosoti, Platform &amp; Observability Systems Engineer. An astronaut tends a planet of smiling servers while a rubber duck floats past." width="100%"></picture>
 <!-- profile:end:hero -->
 
 I'm a platform and observability engineer at NETbuilder in Plano, Texas. I build automation and monitoring software for large Linux environments: safe rollouts, log pipelines, and tracking down failures across systems.
