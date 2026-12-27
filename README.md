@@ -23,6 +23,8 @@ My Rust tools live in **[MoiricDev](https://github.com/MoiricDev)**, my GitHub o
 | :-- | :-- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-moons-dark.svg"><img src="./assets/planet-moons-light.svg" alt="" width="28" align="absmiddle"></picture> **[FabricO11y](https://github.com/MoiricDev/FabricO11y)**<br>Server monitoring, Rust | Shows where CPU, memory, or disk pressure comes from on Linux hosts, next to telemetry from their jobs. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-bands-dark.svg"><img src="./assets/planet-bands-light.svg" alt="" width="28" align="absmiddle"></picture> **[Nomos](https://github.com/MoiricDev/Nomos)**<br>Server setup, Rust | Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-marks-dark.svg"><img src="./assets/planet-marks-light.svg" alt="" width="28" align="absmiddle"></picture> **[HexCore](https://github.com/MoiricDev/HexCore/tree/develop)**<br>AI coding assistants, Rust | Makes an AI assistant prove its fix works: a test has to fail before the change and pass after it. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-face-dark.svg"><img src="./assets/planet-face-light.svg" alt="" width="28" align="absmiddle"></picture> **[Milieu](https://github.com/MoiricDev/Milieu)**<br>Approving AI actions, Rust | The workbench for HexCore, where a person approves or rejects what an AI wants to do before it runs. |
 
 <!-- profile:end:projects -->
 
