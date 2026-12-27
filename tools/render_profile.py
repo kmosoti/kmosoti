@@ -53,6 +53,7 @@ THEMES = {
 }
 ACCENT = "#f9cc1a"
 ON_ACCENT = "#19160b"
+ACCENT_EDGE = "#a17904"
 
 SANS = "'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 
@@ -73,10 +74,21 @@ ICONS = {
     "bands": '<path d="M-14 -5h28M-15 3h30"/>',
 }
 
+# Small drawings for the buttons, about 20 units across, from the same world as
+# the hero. "{ink}" marks solid parts.
+BUTTON_ICONS = {
+    "envelope": '<path d="M-9 -6.5h18v13h-18ZM-9 -6.5l9 7.5l9 -7.5"/>',
+    "planet": '<circle r="6.5"/><path d="M-6.4 -1C-14 2 -13 5.5 -3 3.6C7 1.8 14 -3 12.4 -5C11 -6.2 8.5 -5.2 5.6 -3.4"/>',
+    "helmet": '<circle r="9"/><rect x="-4.5" y="-3.5" width="10.5" height="7" rx="2.5"/>',
+    "server": '<rect x="-8" y="-9.5" width="16" height="19" rx="3"/><path d="M-3 1q3 3.5 6 0"/>'
+    '<g fill="{ink}" stroke="none"><circle cx="-3" cy="-3.5" r="1.4"/><circle cx="3" cy="-3.5" r="1.4"/></g>',
+}
+
 
 @dataclass(frozen=True)
 class Button:
     label: str
+    icon: str
     url: str
     style: str
 
@@ -188,17 +200,19 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
         raw,
         {"schema_version", "identity", "buttons", "projects", "also"},
     )
-    if raw["schema_version"] != 4:
-        raise ValueError("schema_version must be 4")
+    if raw["schema_version"] != 5:
+        raise ValueError("schema_version must be 5")
 
     identity = _string_table("identity", raw["identity"], {"name", "role", "scene"})
     buttons = tuple(
         Button(**row)
-        for row in _rows("buttons", raw["buttons"], {"label", "url", "style"})
+        for row in _rows("buttons", raw["buttons"], {"label", "icon", "url", "style"})
     )
     for button in buttons:
         if button.style not in BUTTON_STYLES:
             raise ValueError(f"unknown button style: {button.style}")
+        if button.icon not in BUTTON_ICONS:
+            raise ValueError(f"unknown button icon: {button.icon}")
     if len({button.slug for button in buttons}) != len(buttons):
         raise ValueError("button labels must be unique")
 
@@ -386,16 +400,26 @@ def render_hero(profile: Profile, theme: str) -> str:
 
 
 def render_button(button: Button, theme: str) -> str:
+    """A key you can press: an outlined face on a thicker lower edge.
+
+    Two fit side by side on a 360-pixel phone.
+    """
     c = THEMES[theme]
-    width = 34 + round(len(button.label) * 8.6)
     if button.style == "primary":
-        fill, ink, border = ACCENT, ON_ACCENT, ACCENT
+        face, ink = ACCENT, ON_ACCENT
+        line = ON_ACCENT if theme == "light" else ACCENT
+        edge = ON_ACCENT if theme == "light" else ACCENT_EDGE
     else:
-        fill, ink, border = c["raised"], c["ink"], c["border"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" viewBox="0 0 {width} 40" role="img" aria-labelledby="title">
+        face, ink = c["surface"], c["ink"]
+        line = c["ink"]
+        edge = c["ink"] if theme == "light" else c["muted"]
+    drawing = BUTTON_ICONS[button.icon].replace("{ink}", ink)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="136" height="48" viewBox="0 0 136 48" role="img" aria-labelledby="title">
   <title id="title">{_xml(button.label)}</title>
-  <rect x=".5" y=".5" width="{width - 1}" height="39" rx="8" fill="{fill}" stroke="{border}"/>
-  <text x="{width / 2:g}" y="25.5" text-anchor="middle" fill="{ink}" font-family="{SANS}" font-size="16" font-weight="600">{_xml(button.label)}</text>
+  <rect x="1" y="6" width="134" height="41" rx="8" fill="{edge}" stroke="{edge}" stroke-width="2"/>
+  <rect x="1" y="1" width="134" height="41" rx="8" fill="{face}" stroke="{line}" stroke-width="2"/>
+  <g transform="translate(20 21.5)" fill="none" stroke="{ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{drawing}</g>
+  <text x="37" y="27" fill="{ink}" font-family="{SANS}" font-size="15" font-weight="600">{_xml(button.label)}</text>
 </svg>
 '''
 
@@ -427,7 +451,7 @@ def render_blocks(profile: Profile) -> dict[str, str]:
     )
     buttons = [
         f'<a href="{_xml(button.url)}">'
-        + _picture(f"button-{button.slug}", button.label, 'height="40"')
+        + _picture(f"key-{button.slug}", button.label, 'width="136"')
         + "</a>"
         for button in profile.buttons
     ]
@@ -477,7 +501,7 @@ def render_assets(profile: Profile) -> dict[Path, str]:
     for theme in THEMES:
         assets[ASSETS / f"profile-hero-{theme}.svg"] = render_hero(profile, theme)
         for button in profile.buttons:
-            path = ASSETS / f"button-{button.slug}-{theme}.svg"
+            path = ASSETS / f"key-{button.slug}-{theme}.svg"
             assets[path] = render_button(button, theme)
         for project in profile.projects:
             path = ASSETS / f"planet-{project.icon}-{theme}.svg"

@@ -43,7 +43,7 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.toml"
             path.write_text(
-                source.replace("schema_version = 4", "schema_version = 4\nextra = true")
+                source.replace("schema_version = 5", "schema_version = 5\nextra = true")
             )
             with self.assertRaisesRegex(ValueError, "unknown extra"):
                 renderer.load_profile(path)

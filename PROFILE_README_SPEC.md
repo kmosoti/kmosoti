@@ -43,6 +43,7 @@ Keep these parts in order:
 - Keep the hero legible at phone width. Set no text in it below 31 units on the 1000-unit canvas.
 - Include a title in each SVG that carries meaning, a description in the hero, and alternative text in the README.
 - Animate the hero with CSS keyframes inside the SVG. Keep the movement slow and small, and turn it off for visitors who ask for reduced motion.
+- Draw buttons as keys: an outlined face, a thicker lower edge, one small line drawing, and one size for the whole row. Yellow marks the contact button alone.
 - Keep the buttons and icons still.
 - Do not use scripts, SMIL animation, external resources, or embedded HTML in SVGs.
 - Do not load third-party badges or statistics.
