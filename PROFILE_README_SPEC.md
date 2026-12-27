@@ -27,7 +27,7 @@ Keep these parts in order:
 
 ## Content Rules
 
-- Keep the rendered, human-readable README between 150 and 225 words.
+- Keep the rendered, human-readable README between 150 and 250 words.
 - Match the website's title and introduction. Change the website first, then this page.
 - Give each selected project a direct link and one sentence about what it does.
 - Keep paused work and private repositories off the project list.

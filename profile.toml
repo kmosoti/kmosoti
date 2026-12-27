@@ -49,6 +49,14 @@ language = "Rust"
 icon = "marks"
 summary = "Makes an AI assistant prove its fix works: a test has to fail before the change and pass after it."
 
+[[projects]]
+name = "Milieu"
+url = "https://github.com/MoiricDev/Milieu"
+kind = "Approving AI actions"
+language = "Rust"
+icon = "face"
+summary = "The workbench for HexCore, where a person approves or rejects what an AI wants to do before it runs."
+
 [[also]]
 name = "Splunk Dashboard Studio Python"
 url = "https://github.com/kmosoti/splunk-dashboard-studio-python"
