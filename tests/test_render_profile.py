@@ -117,12 +117,21 @@ class RenderingTests(unittest.TestCase):
                 self.assertIn("viewBox", root.attrib)
                 if root.attrib.get("aria-hidden") != "true":
                     self.assertIsNotNone(root.find(f"{namespace}title"))
-                if path.name.startswith("profile-hero"):
+                if path.name.startswith("profile-banner"):
                     self.assertIsNotNone(root.find(f"{namespace}desc"))
                     self.assertIn("prefers-reduced-motion: reduce", svg)
                 else:
                     self.assertNotIn("animation", svg)
                 self.assertNotIn("href", svg.lower())
+
+    def test_first_frame_of_the_hero_is_the_finished_drawing(self) -> None:
+        for theme in renderer.THEMES:
+            svg = renderer.render_hero(self.profile, theme)
+            self.assertIn("animation-delay", svg)
+            self.assertNotIn("animation-delay: -", svg)
+            self.assertNotIn("fill-mode", svg)
+            for start in re.findall(r"[{,\s]0%[^{]*\{([^}]*)\}", svg):
+                self.assertRegex(start, r"translateY\(0\)|scaleY\(1\)")
 
     def test_every_asset_has_a_dark_and_a_light_version(self) -> None:
         names = {path.name for path in renderer.render_assets(self.profile)}
