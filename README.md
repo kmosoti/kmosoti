@@ -23,9 +23,12 @@ My Rust tools live in **[MoiricDev](https://github.com/MoiricDev)**, my GitHub o
 | :-- | :-- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-moons-dark.svg"><img src="./assets/planet-moons-light.svg" alt="" width="28" align="absmiddle"></picture> **[FabricO11y](https://github.com/MoiricDev/FabricO11y)**<br>Server monitoring, Rust | Shows where CPU, memory, or disk pressure comes from on Linux hosts, next to telemetry from their jobs. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-bands-dark.svg"><img src="./assets/planet-bands-light.svg" alt="" width="28" align="absmiddle"></picture> **[Nomos](https://github.com/MoiricDev/Nomos)**<br>Server setup, Rust | Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/planet-bars-dark.svg"><img src="./assets/planet-bars-light.svg" alt="" width="28" align="absmiddle"></picture> **[Splunk Dashboard Studio Python](https://github.com/kmosoti/splunk-dashboard-studio-python)**<br>Dashboards as code, Python | Builds Splunk Enterprise dashboards in Python and checks them before anyone relies on them. |
 
 <!-- profile:end:projects -->
+
+<!-- profile:begin:also -->
+Also: [Splunk Dashboard Studio Python](https://github.com/kmosoti/splunk-dashboard-studio-python), a Python library that builds and checks Splunk Enterprise dashboards.
+<!-- profile:end:also -->
 
 <details>
 <summary><b>The technical version</b></summary>

@@ -69,7 +69,6 @@ MARKER = re.compile(
 ICONS = {
     "moons": '<circle cx="-5" cy="-4" r="3"/><circle cx="5" cy="5" r="4"/>',
     "bands": '<path d="M-14 -5h28M-15 3h30"/>',
-    "bars": '<path d="M-7 7v-6M0 7v-14M7 7v-9"/>',
 }
 
 
@@ -95,10 +94,20 @@ class Project:
 
 
 @dataclass(frozen=True)
+class Mention:
+    """A smaller project, listed in one line below the selected ones."""
+
+    name: str
+    url: str
+    summary: str
+
+
+@dataclass(frozen=True)
 class Profile:
     identity: dict[str, str]
     buttons: tuple[Button, ...]
     projects: tuple[Project, ...]
+    also: tuple[Mention, ...]
 
 
 def _exact_keys(name: str, value: dict[str, object], expected: set[str]) -> None:
@@ -173,7 +182,9 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
         raw = tomllib.load(stream)
 
     _exact_keys(
-        "profile.toml", raw, {"schema_version", "identity", "buttons", "projects"}
+        "profile.toml",
+        raw,
+        {"schema_version", "identity", "buttons", "projects", "also"},
     )
     if raw["schema_version"] != 4:
         raise ValueError("schema_version must be 4")
@@ -201,8 +212,12 @@ def load_profile(path: Path = MANIFEST, root: Path = ROOT) -> Profile:
         if project.icon not in ICONS:
             raise ValueError(f"unknown project icon: {project.icon}")
 
+    also = tuple(
+        Mention(**row) for row in _rows("also", raw["also"], {"name", "url", "summary"})
+    )
+
     _reject_resume_assets(root)
-    return Profile(identity, buttons, projects)
+    return Profile(identity, buttons, projects, also)
 
 
 def _xml(value: str) -> str:
@@ -388,6 +403,10 @@ def render_blocks(profile: Profile) -> dict[str, str]:
         "hero": hero,
         "buttons": "<p>\n" + "\n".join(buttons) + "\n</p>",
         "projects": "\n".join(["", *projects, ""]),
+        "also": "\n".join(
+            f"Also: [{_md(item.name)}]({item.url}), {_md(item.summary)}"
+            for item in profile.also
+        ),
     }
 
 

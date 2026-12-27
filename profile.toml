@@ -41,10 +41,7 @@ language = "Rust"
 icon = "bands"
 summary = "Compares a server with the setup you described, corrects the drift, then looks again to confirm the fix."
 
-[[projects]]
+[[also]]
 name = "Splunk Dashboard Studio Python"
 url = "https://github.com/kmosoti/splunk-dashboard-studio-python"
-kind = "Dashboards as code"
-language = "Python"
-icon = "bars"
-summary = "Builds Splunk Enterprise dashboards in Python and checks them before anyone relies on them."
+summary = "a Python library that builds and checks Splunk Enterprise dashboards."

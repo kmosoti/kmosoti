@@ -4,7 +4,7 @@ The profile README is a compact public workbench, not a résumé or project-stat
 
 ## Authority
 
-`profile.toml` owns the name, title, buttons, and selected projects. The renderer owns the SVG assets and the marked README regions. Prose outside the markers remains human-authored.
+`profile.toml` owns the name, title, buttons, selected projects, and smaller projects. The renderer owns the SVG assets and the marked README regions. Prose outside the markers remains human-authored.
 
 Run the renderer after changing the manifest:
 
@@ -21,7 +21,7 @@ Keep these parts in order:
 1. A generated hero with the name, the title, and the website's planet of servers.
 2. One short paragraph that matches the website's introduction.
 3. Generated buttons for contact, the website, LinkedIn, and the MoiricDev organization.
-4. A generated table of selected public projects, with a link to MoiricDev above it.
+4. A generated table of selected public projects, with a link to MoiricDev above it and smaller projects in one line below it.
 5. A collapsed section, "The technical version," for tools and working habits.
 6. One closing line that links to the website and its source.
 
