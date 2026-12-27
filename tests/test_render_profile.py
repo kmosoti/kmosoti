@@ -43,7 +43,7 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.toml"
             path.write_text(
-                source.replace("schema_version = 4", "schema_version = 4\nextra = true")
+                source.replace("schema_version = 5", "schema_version = 5\nextra = true")
             )
             with self.assertRaisesRegex(ValueError, "unknown extra"):
                 renderer.load_profile(path)
@@ -108,7 +108,7 @@ class RenderingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown marker"):
             renderer.apply_blocks(unknown, {"projects": "new"})
 
-    def test_svg_assets_are_static_self_contained_and_accessible(self) -> None:
+    def test_svg_assets_are_self_contained_and_accessible(self) -> None:
         namespace = "{http://www.w3.org/2000/svg}"
         for path, svg in renderer.render_assets(self.profile).items():
             with self.subTest(asset=path.name):
@@ -119,6 +119,9 @@ class RenderingTests(unittest.TestCase):
                     self.assertIsNotNone(root.find(f"{namespace}title"))
                 if path.name.startswith("profile-hero"):
                     self.assertIsNotNone(root.find(f"{namespace}desc"))
+                    self.assertIn("prefers-reduced-motion: reduce", svg)
+                else:
+                    self.assertNotIn("animation", svg)
                 self.assertNotIn("href", svg.lower())
 
     def test_every_asset_has_a_dark_and_a_light_version(self) -> None:

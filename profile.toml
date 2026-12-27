@@ -1,4 +1,4 @@
-schema_version = 4
+schema_version = 5
 
 [identity]
 name = "Kennedy Mosoti"
@@ -7,21 +7,25 @@ scene = "An astronaut tends a planet of smiling servers while a rubber duck floa
 
 [[buttons]]
 label = "Get in touch"
+icon = "envelope"
 url = "https://kennedy.mosoti.dev/#contact"
 style = "primary"
 
 [[buttons]]
 label = "Website"
+icon = "planet"
 url = "https://kennedy.mosoti.dev"
 style = "quiet"
 
 [[buttons]]
 label = "LinkedIn"
+icon = "helmet"
 url = "https://www.linkedin.com/in/kennedymosoti"
 style = "quiet"
 
 [[buttons]]
 label = "MoiricDev"
+icon = "server"
 url = "https://github.com/MoiricDev"
 style = "quiet"
 

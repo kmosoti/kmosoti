@@ -6,10 +6,10 @@ I'm a platform and observability engineer at NETbuilder in Plano, Texas. I build
 
 <!-- profile:begin:buttons -->
 <p>
-<a href="https://kennedy.mosoti.dev/#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-get-in-touch-dark.svg"><img src="./assets/button-get-in-touch-light.svg" alt="Get in touch" height="40"></picture></a>
-<a href="https://kennedy.mosoti.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-website-dark.svg"><img src="./assets/button-website-light.svg" alt="Website" height="40"></picture></a>
-<a href="https://www.linkedin.com/in/kennedymosoti"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-linkedin-dark.svg"><img src="./assets/button-linkedin-light.svg" alt="LinkedIn" height="40"></picture></a>
-<a href="https://github.com/MoiricDev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/button-moiricdev-dark.svg"><img src="./assets/button-moiricdev-light.svg" alt="MoiricDev" height="40"></picture></a>
+<a href="https://kennedy.mosoti.dev/#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/key-get-in-touch-dark.svg"><img src="./assets/key-get-in-touch-light.svg" alt="Get in touch" width="136"></picture></a>
+<a href="https://kennedy.mosoti.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/key-website-dark.svg"><img src="./assets/key-website-light.svg" alt="Website" width="136"></picture></a>
+<a href="https://www.linkedin.com/in/kennedymosoti"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/key-linkedin-dark.svg"><img src="./assets/key-linkedin-light.svg" alt="LinkedIn" width="136"></picture></a>
+<a href="https://github.com/MoiricDev"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/key-moiricdev-dark.svg"><img src="./assets/key-moiricdev-light.svg" alt="MoiricDev" width="136"></picture></a>
 </p>
 <!-- profile:end:buttons -->
 
