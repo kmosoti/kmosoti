@@ -233,6 +233,33 @@ def _md(value: str) -> str:
 # --- Drawings, after the website's art.rs ---------------------------------
 
 WIDTH, HEIGHT = 1000, 440
+
+# Slow, small movements. Each one starts and ends at the still drawing, so the
+# banner reads the same with motion off.
+MOTION = """
+    .bob { animation: bob 7s ease-in-out infinite; }
+    .drift { animation: drift 18s ease-in-out infinite; }
+    .star { animation: twinkle 5s ease-in-out infinite; }
+    .lamp { animation: twinkle 3s ease-in-out infinite; }
+    .eyes { animation: blink 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .pour { animation: pour 4s ease-in-out infinite; transform-origin: 14px -54px; }
+    .drops { animation: fall 1s linear infinite; }
+    .hop { animation: hop 4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-9px) rotate(6deg); } }
+    @keyframes drift { 50% { transform: translateX(24px) rotate(-5deg); } }
+    @keyframes twinkle { 50% { opacity: .25; } }
+    @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+    @keyframes pour { 50% { transform: rotate(5deg); } }
+    @keyframes fall { 0% { transform: translateY(-5px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+    @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 70%, 90% { transform: translateY(-6px); } 80% { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+"""
+
+
+def _delay(seed: int, period: float) -> str:
+    """A fixed offset, so that things of one kind don't move in step."""
+    return f'style="animation-delay: -{seed * 7 % 10 * period / 10:g}s"'
+
 EDGE, RISE = 424.0, 250.0
 
 
@@ -251,7 +278,7 @@ def _on_ground(x: float, scale: float, drawing: str) -> str:
     )
 
 
-def _server(c: dict[str, str], w: int, h: int) -> str:
+def _server(c: dict[str, str], w: int, h: int, seed: int) -> str:
     left = -w / 2
     out = [
         f'<rect x="{left:g}" y="{-h}" width="{w}" height="{h}" rx="5" fill="{c["surface"]}"/>'
@@ -260,11 +287,11 @@ def _server(c: dict[str, str], w: int, h: int) -> str:
         y = -h + 36 + slot * 11
         out.append(f'<path d="M{left + 8:g} {y}H{w / 2 - 18:g}"/>')
         out.append(
-            f'<circle cx="{w / 2 - 9:g}" cy="{y}" r="2.6" fill="{c["ok"]}" stroke="none"/>'
+            f'<circle cx="{w / 2 - 9:g}" cy="{y}" r="2.6" fill="{c["ok"]}" stroke="none" class="lamp" {_delay(seed + slot * 3, 3)}/>'
         )
     eye = -h + 13
     out.append(
-        f'<g fill="{c["ink"]}" stroke="none"><circle cx="-7" cy="{eye}" r="2"/>'
+        f'<g class="eyes" {_delay(seed, 6)} fill="{c["ink"]}" stroke="none"><circle cx="-7" cy="{eye}" r="2"/>'
         f'<circle cx="7" cy="{eye}" r="2"/></g><path d="M-5 {eye + 5}q5 6 10 0"/>'
     )
     return "".join(out)
@@ -274,11 +301,13 @@ def _gardener(c: dict[str, str]) -> str:
     return (
         f'<g fill="{c["surface"]}"><path d="M-15 -4v-22h11v22ZM4 -4v-22h11v22Z"/>'
         '<path d="M-20 -68h40a5 5 0 0 1 5 5v32a7 7 0 0 1 -7 7h-36a7 7 0 0 1 -7 -7v-32a5 5 0 0 1 5 -5Z"/>'
-        '<path d="M14 -60l28 12l-4 10l-28 -10Z"/><circle cy="-86" r="24"/></g>'
+        '<circle cy="-86" r="24"/></g>'
         f'<path fill="{c["fill"]}" d="M-12 -94h26a6 6 0 0 1 6 6v6a6 6 0 0 1 -6 6h-26Z"/>'
-        f'<path d="M8 -89h6"/><path fill="{c["fill"]}" d="M38 -56h22v22h-22Z"/>'
-        '<path d="M60 -40l16 -14M42 -56a8 8 0 0 1 14 0"/>'
-        '<path d="M80 -50l3 8M88 -48l3 9M78 -36l3 8M88 -32l2 8"/>'
+        '<path d="M8 -89h6"/><g class="pour">'
+        f'<path fill="{c["surface"]}" d="M14 -60l28 12l-4 10l-28 -10Z"/>'
+        f'<path fill="{c["fill"]}" d="M38 -56h22v22h-22Z"/>'
+        '<path d="M60 -40l16 -14M42 -56a8 8 0 0 1 14 0"/></g>'
+        '<path class="drops" d="M80 -50l3 8M88 -48l3 9M78 -36l3 8M88 -32l2 8"/>'
     )
 
 
@@ -303,12 +332,21 @@ def _ringed_planet(c: dict[str, str]) -> str:
 def render_hero(profile: Profile, theme: str) -> str:
     identity, c = profile.identity, THEMES[theme]
     stars = "".join(
-        f"M{x} {y - 6}v12M{x - 6} {y}h12"
-        for x, y in ((60, 262), (300, 232), (560, 214), (735, 60), (955, 226))
+        f'<path class="star" {_delay(index, 5)} d="M{x} {y - 6}v12M{x - 6} {y}h12"/>'
+        for index, (x, y) in enumerate(
+            ((60, 262), (300, 232), (560, 214), (735, 60), (955, 226))
+        )
     )
     servers = "".join(
-        _on_ground(x, 1, _server(c, w, h))
-        for x, w, h in (
+        # The gardener waters the smallest one, and it hops.
+        _on_ground(
+            x,
+            1,
+            f'<g class="hop">{_server(c, w, h, index)}</g>'
+            if h == 42
+            else _server(c, w, h, index),
+        )
+        for index, (x, w, h) in enumerate((
             (52, 54, 66),
             (138, 46, 98),
             (232, 62, 78),
@@ -319,18 +357,19 @@ def render_hero(profile: Profile, theme: str) -> str:
             (766, 60, 70),
             (856, 48, 98),
             (944, 58, 66),
-        )
+        ))
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title description">
   <title id="title">{_xml(identity["name"])}, {_xml(identity["role"])}</title>
   <desc id="description">{_xml(identity["scene"])}</desc>
+  <style>{MOTION}  </style>
   <defs><clipPath id="card"><rect width="{WIDTH}" height="{HEIGHT}" rx="16"/></clipPath></defs>
   <g clip-path="url(#card)">
     <rect width="{WIDTH}" height="{HEIGHT}" fill="{c["canvas"]}"/>
     <g fill="none" stroke="{c["ink"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path stroke="{c["muted"]}" d="{stars}"/>
-      <g transform="translate(640 226) scale(.62)" stroke-width="3">{_ringed_planet(c)}</g>
-      <g transform="translate(886 112) scale(1.1) rotate(-12)">{_duck(c)}</g>
+      <g stroke="{c["muted"]}">{stars}</g>
+      <g transform="translate(640 226) scale(.62)" stroke-width="3"><g class="drift">{_ringed_planet(c)}</g></g>
+      <g transform="translate(886 112) scale(1.1) rotate(-12)"><g class="bob">{_duck(c)}</g></g>
       <path fill="{c["canvas"]}" d="M-10 460V{EDGE:g}H0Q500 {EDGE - RISE / 2:g} 1000 {EDGE:g}H1010V460Z"/>
       <path stroke="{c["muted"]}" d="M300 396l14 6l14 -8M520 384h22M700 404l18 5"/>
       {servers}
@@ -460,7 +499,7 @@ def validate_svg(svg: str) -> None:
     lowered = svg.lower()
     forbidden = ("<script", "<animate", "javascript:", "<foreignobject", "<image")
     if any(token in lowered for token in forbidden):
-        raise ValueError("generated SVG contains unsafe or animated content")
+        raise ValueError("generated SVG contains unsafe content or SMIL animation")
 
 
 def main(argv: list[str] | None = None) -> int:

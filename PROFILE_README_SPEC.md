@@ -42,7 +42,9 @@ Keep these parts in order:
 - Render each asset in a dark and a light version, and switch between them with a `picture` element.
 - Keep the hero legible at phone width. Set no text in it below 31 units on the 1000-unit canvas.
 - Include a title in each SVG that carries meaning, a description in the hero, and alternative text in the README.
-- Do not use scripts, animation elements, external resources, or embedded HTML in SVGs.
+- Animate the hero with CSS keyframes inside the SVG. Keep the movement slow and small, and turn it off for visitors who ask for reduced motion.
+- Keep the buttons and icons still.
+- Do not use scripts, SMIL animation, external resources, or embedded HTML in SVGs.
 - Do not load third-party badges or statistics.
 
 ## Checks
