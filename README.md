@@ -13,7 +13,7 @@ I'm a platform and observability engineer at NETbuilder in Plano, Texas. I build
 </p>
 <!-- profile:end:buttons -->
 
-## Things I build in my own time
+## What I build in my own time
 
 My Rust tools live in **[MoiricDev](https://github.com/MoiricDev)**, my GitHub organization for side projects. Try [a small demo of each](https://kennedy.mosoti.dev/moiric).
 

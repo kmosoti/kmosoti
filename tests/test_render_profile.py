@@ -149,7 +149,7 @@ class ReadmeContractTests(unittest.TestCase):
 
     def test_selected_work_has_direct_project_links(self) -> None:
         headings = re.findall(r"^## (.+)$", self.readme, flags=re.MULTILINE)
-        self.assertEqual(headings, ["Things I build in my own time"])
+        self.assertEqual(headings, ["What I build in my own time"])
         for repository in (
             "MoiricDev/FabricO11y",
             "MoiricDev/Nomos",

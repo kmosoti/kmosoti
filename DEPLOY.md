@@ -8,7 +8,7 @@ The public presence has three distinct parts.
 | `kmosoti/kennedy-mosoti-dev` | Website source, build logic, design tokens, and deployment | Authoritative for website implementation |
 | `kennedy.mosoti.dev` | Published personal website | Authoritative public website |
 
-The old `kmosoti.github.io` deployment is not an authoritative source or portfolio. If retained, it should contain only a minimal redirect to `kennedy.mosoti.dev` so old links continue to resolve.
+The old `kmosoti.github.io` deployment is not an authoritative source or portfolio. If retained, it should contain nothing but a minimal redirect to `kennedy.mosoti.dev` so old links continue to resolve.
 
 ## Profile Publication
 
@@ -21,7 +21,7 @@ python3 -m unittest discover -s tests -v
 vale README.md PROFILE_README_SPEC.md DEPLOY.md
 ```
 
-The GitHub Actions workflow repeats these checks with read-only repository permissions. It reports drift but never commits generated files.
+The GitHub Actions workflow repeats these checks and cannot write to the repository. It reports drift but never commits generated files.
 
 Publish all profile changes from this repository. Website deployment must not push into the profile repository.
 
