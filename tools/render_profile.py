@@ -400,6 +400,74 @@ def render_hero(profile: Profile, theme: str) -> str:
 '''
 
 
+# LinkedIn's banner size. The profile photo covers the lower left, so nothing
+# but sky goes there.
+LINKEDIN_WIDTH, LINKEDIN_HEIGHT = 1584, 396
+
+
+def render_linkedin_banner() -> str:
+    """The same planet, seen from further along, with no words on it.
+
+    LinkedIn already shows the name, the headline, and the photo.
+    """
+    c = THEMES["dark"]
+    crest_x, crest_y, bend = 1060, 322, 0.00018
+
+    def place(x: float, drawing: str) -> str:
+        y = crest_y + bend * (x - crest_x) ** 2 + 4
+        tilt = math.degrees(math.atan(2 * bend * (x - crest_x)))
+        return (
+            f'<g transform="translate({x:g} {y:.1f}) rotate({tilt:.1f}) scale(1.6)">'
+            f"{drawing}</g>"
+        )
+
+    servers = "".join(
+        place(x, _server(c, w, h, 0))
+        for x, w, h in (
+            (640, 54, 66),
+            (745, 46, 98),
+            (860, 62, 78),
+            (1172, 42, 42),
+            (1277, 50, 110),
+            (1396, 60, 70),
+            (1506, 46, 98),
+        )
+    )
+    stars = "".join(
+        f"M{x} {y - 8}v16M{x - 8} {y}h16"
+        for x, y in (
+            (96, 74),
+            (180, 118),
+            (270, 56),
+            (600, 164),
+            (770, 88),
+            (930, 52),
+            (1120, 112),
+            (1236, 58),
+            (1540, 84),
+        )
+    )
+    edge = crest_y + bend * crest_x**2
+    far = crest_y + bend * (LINKEDIN_WIDTH - crest_x) ** 2
+    turn_y = crest_y - bend * crest_x * (LINKEDIN_WIDTH - crest_x)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{LINKEDIN_WIDTH}" height="{LINKEDIN_HEIGHT}" viewBox="0 0 {LINKEDIN_WIDTH} {LINKEDIN_HEIGHT}" role="img" aria-labelledby="title">
+  <title id="title">An astronaut waters a small planet of smiling servers while a rubber duck in a helmet floats past</title>
+  <rect width="{LINKEDIN_WIDTH}" height="{LINKEDIN_HEIGHT}" fill="{c["canvas"]}"/>
+  <g fill="none" stroke="{c["ink"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="{c["muted"]}" stroke-width="3" d="{stars}"/>
+    <g transform="translate(430 84) scale(1.15)" stroke-width="2.4">{_ringed_planet(c)}</g>
+    <g transform="translate(1396 104) scale(1.35) rotate(-12)" stroke-width="2.3">{_duck(c)}</g>
+    <path stroke-width="3.2" fill="{c["canvas"]}" d="M0 {edge:.1f}Q{LINKEDIN_WIDTH / 2:g} {turn_y:.1f} {LINKEDIN_WIDTH} {far:.1f}V500H0Z"/>
+    <path stroke="{c["muted"]}" stroke-width="3" d="M800 372l20 8l20 -12M1010 356h32M1240 366l28 8"/>
+    {servers}
+    {place(985, _gardener(c))}
+  </g>
+</svg>
+'''
+    # A still picture needs none of the hero's motion hooks.
+    return re.sub(r' (?:class="[a-z]+"|style="animation-delay: [\d.]+s")', "", svg)
+
+
 def render_button(button: Button, theme: str) -> str:
     """A key you can press: an outlined face on a thicker lower edge.
 
@@ -498,7 +566,9 @@ def apply_blocks(readme: str, blocks: dict[str, str]) -> tuple[str, set[str]]:
 
 
 def render_assets(profile: Profile) -> dict[Path, str]:
-    assets: dict[Path, str] = {}
+    assets: dict[Path, str] = {
+        ASSETS / "linkedin" / "linkedin-banner.svg": render_linkedin_banner()
+    }
     for theme in THEMES:
         assets[ASSETS / f"profile-banner-{theme}.svg"] = render_hero(profile, theme)
         for button in profile.buttons:

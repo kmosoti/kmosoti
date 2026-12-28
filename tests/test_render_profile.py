@@ -133,8 +133,23 @@ class RenderingTests(unittest.TestCase):
             for start in re.findall(r"[{,\s]0%[^{]*\{([^}]*)\}", svg):
                 self.assertRegex(start, r"translateY\(0\)|scaleY\(1\)")
 
+    def test_linkedin_banner_has_no_words_and_the_right_size(self) -> None:
+        svg = renderer.render_linkedin_banner()
+        self.assertNotIn("<text", svg)
+        self.assertNotIn("animation", svg)
+        size = (renderer.LINKEDIN_WIDTH, renderer.LINKEDIN_HEIGHT)
+        self.assertEqual(size, (1584, 396))
+        png = (renderer.ASSETS / "linkedin" / "linkedin-banner.png").read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = (int.from_bytes(png[at : at + 4], "big") for at in (16, 20))
+        self.assertEqual((width, height), size)
+
     def test_every_asset_has_a_dark_and_a_light_version(self) -> None:
-        names = {path.name for path in renderer.render_assets(self.profile)}
+        names = {
+            path.name
+            for path in renderer.render_assets(self.profile)
+            if path.parent == renderer.ASSETS
+        }
         dark = {n.removesuffix("-dark.svg") for n in names if n.endswith("-dark.svg")}
         light = {
             n.removesuffix("-light.svg") for n in names if n.endswith("-light.svg")
